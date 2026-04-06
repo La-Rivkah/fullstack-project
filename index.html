@@ -4,46 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Manager</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
       body {
-        font-family: Arial, sans-serif;
-        padding: 30px;
-        background-color: #f4f4f4;
+        font-family: 'Poppins', sans-serif;
+        padding: 50px;
+        background-color: #f7efe5;
+        text-align: center;
+        color: #3a3a3a;
       }
       h1 {
-        color: #333;
-        margin-bottom: 20px;
+        color: #c06c4c;
+        margin-bottom: 32px;
+        font-weight: 600;
+        letter-spacing: 1px;
       }
       input{
-         padding: 10px;
+         padding: 12px;
          width: 250px;
-         border: 1px solid #ccc;
-         border-radius: 6px;
+         border: 1px solid #dfd6c5;
+         border-radius: 12px;
+         outline: none;
+         transition: 0.2s;
+      }
+      input:focus {
+      border-color: #c06c4c;
+      box-shadow: 0 0 0 2px rgba(192,108,76,0.2); 
       }
       button {
-        padding: 10px 15px;
-        margin-left: 10px;
-        background-color: #007bff;
+        background-color: #c06c4c;
         color: white;
         border: none;
-        border-radius: 6px;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 500;
+        font-size: 14px;
         cursor: pointer;
+        transition: 0.2s;
       }
       button:hover {
-        background-color: #0056b3;
+        background-color: #9f5237;
       }
       ul {
         list-style-type: none;
         padding: 0;
-        margin-top: 20px;
+        margin-top: 30px;
       }
       li {
-        background-color: white;
-        padding: 12px;
-        margin-bottom: 10px;
-        border-radius: 6px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        background-color: #f5f7f8;
+        padding: 14px;
+        margin: 10px auto;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        width: 250px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      }
+      li:hover {
+        background-color: #f3e7dd;
+        transform: scale(1.01);
       }
 
     </style>
@@ -61,6 +82,30 @@
        <ul id ="taskList">
           <li>Estudiar JavaScript</li>
        </ul>
+
+       <script>
+         const input = document.querySelector("#taskInput");
+         const button = document.querySelector("#addTaskBtn");
+         const list = document.querySelector("#taskList");
+
+         button.addEventListener("click", () => {
+            const taskText = input.value.trim();
+
+            if (taskText === "") return;
+
+               const li= document.createElement("li");
+               li.textContent = taskText;
+
+            li.addEventListener("click", () => {
+               li.remove();
+            });  
+            
+            list.appendChild(li);
+            input.value = "";
+            
+         });
+
+         </script>
     </body>
 </html> 
 
